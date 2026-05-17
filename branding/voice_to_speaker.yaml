@@ -1,0 +1,26 @@
+tts-1:
+  alloy:
+    model: voices/de_DE-thorsten-medium.onnx
+  echo:
+    model: voices/de_DE-thorsten-high.onnx
+  fable:
+    model: voices/de_DE-kerstin-low.onnx
+  onyx:
+    model: voices/de_DE-pavoque-low.onnx
+  nova:
+    model: voices/de_DE-eva_k-x_low.onnx
+  shimmer:
+    model: voices/de_DE-ramona-low.onnx
+tts-1-hd:
+  alloy:
+    model: voices/de_DE-thorsten-high.onnx
+  echo:
+    model: voices/de_DE-thorsten-high.onnx
+  fable:
+    model: voices/de_DE-kerstin-low.onnx
+  onyx:
+    model: voices/de_DE-pavoque-low.onnx
+  nova:
+    model: voices/de_DE-eva_k-x_low.onnx
+  shimmer:
+    model: voices/de_DE-ramona-low.onnx

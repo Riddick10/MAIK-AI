@@ -1,0 +1,22 @@
+# Lokale Daten — nie committen
+*.log
+*.tmp
+*.swp
+.DS_Store
+
+# Modelle & Stimmen — werden vom Installer geladen
+voices/*.onnx
+voices/*.onnx.json
+models/
+
+# Persönliche Browser- und WebUI-Daten
+browser-profile/
+webui-data/
+
+# Backup-/Test-Reste
+*~
+*.bak
+
+# IDE
+.vscode/
+.idea/

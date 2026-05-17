@@ -1,0 +1,37 @@
+/* === MAIK AI - Branding-Overrides === */
+
+/* 1. Chat-Antwort Header (über jeder Antwort) */
+#response-message-model-name {
+  font-size: 0 !important;
+}
+#response-message-model-name::before {
+  content: "MAIK AI" !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: inherit !important;
+}
+
+/* 2. Welcome-Page (Neuer Chat - grosse Ueberschrift) */
+.m-auto.max-w-6xl.py-24 span.line-clamp-1,
+.font-primary span.line-clamp-1 {
+  font-size: 0 !important;
+}
+.m-auto.max-w-6xl.py-24 span.line-clamp-1::before,
+.font-primary span.line-clamp-1::before {
+  content: "MAIK AI" !important;
+  font-size: 1.875rem !important;
+  font-weight: 600 !important;
+  color: inherit !important;
+}
+
+/* 3. Sidebar oben links (MAIK AI Name) */
+#sidebar-webui-name {
+  font-size: 0 !important;
+}
+#sidebar-webui-name::before {
+  content: "MAIK AI" !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  font-family: inherit !important;
+  color: inherit !important;
+}
