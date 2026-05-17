@@ -31,24 +31,185 @@ Chat · Spracheingabe · Sprachausgabe · Dokumenten-Upload (RAG) · Web-Suche �
 
 ---
 
-## Schnellstart
+## 📥 MAIK AI herunterladen & installieren
+
+### Schritt 1: Voraussetzungen prüfen
+
+Bevor du loslegst — kurzer Check ob dein System geeignet ist:
 
 ```bash
-git clone https://github.com/<dein-user>/maik-ai.git
-cd maik-ai
+# NVIDIA-Treiber installiert?
+nvidia-smi
+
+# Wenn der Befehl nicht gefunden wird, zuerst NVIDIA-Treiber installieren:
+# Pop!_OS / Ubuntu:
+sudo apt install nvidia-driver-580 nvidia-utils-580
+# Danach: PC neu starten
+
+# Freier Speicherplatz prüfen (mindestens 30 GB auf /)
+df -h /
+
+# Linux-Distro prüfen
+cat /etc/os-release
+```
+
+✅ **Voraussetzungen:**
+- NVIDIA-GPU mit mindestens 8 GB VRAM (12 GB empfohlen)
+- Aktueller NVIDIA-Treiber (570+)
+- 30+ GB freier Speicher
+- Ubuntu/Pop!_OS/Debian (andere Distros funktionieren evtl. auch, aber nicht getestet)
+- Sudo-Rechte (wirst während der Installation gefragt)
+
+---
+
+### Schritt 2: Repository herunterladen
+
+Du hast drei Möglichkeiten — wähle eine:
+
+#### Option A: Mit Git (empfohlen — einfache Updates später)
+
+```bash
+# Git installieren falls noch nicht vorhanden
+sudo apt install -y git
+
+# Repository klonen
+cd ~
+git clone https://github.com/Riddick10/MAIK-AI.git
+cd MAIK-AI
+```
+
+#### Option B: Als ZIP-Datei (ohne Git)
+
+1. Gehe auf https://github.com/Riddick10/MAIK-AI
+2. Klicke oben rechts auf den grünen **"Code"** Button
+3. Wähle **"Download ZIP"**
+4. Entpacke die ZIP-Datei
+5. Im Terminal in den entpackten Ordner wechseln:
+
+```bash
+cd ~/Downloads/MAIK-AI-main
+```
+
+#### Option C: Mit GitHub CLI
+
+```bash
+gh repo clone Riddick10/MAIK-AI
+cd MAIK-AI
+```
+
+---
+
+### Schritt 3: Installation starten
+
+```bash
+# Installer ausführbar machen (sicherheitshalber)
 chmod +x install.sh
+
+# Installation starten
 ./install.sh
 ```
 
-Das Skript installiert automatisch:
-1. Docker + NVIDIA Container Toolkit
-2. Ollama + Sprachmodelle (~13 GB Download)
-3. Open WebUI im Docker-Container
-4. Piper TTS Server + deutsche Stimmen (~500 MB)
-5. Chromium für die App-Optik
-6. Desktop-Launcher mit MAIK AI Logo
+Das war's. Setz dich zurück, der Rest geht automatisch.
 
-**Dauer:** ~20–30 Min je nach Internetgeschwindigkeit.
+---
+
+### Was passiert während der Installation?
+
+Der Installer arbeitet **6 Schritte** ab und zeigt dir Fortschritt im Terminal:
+
+| Schritt | Was passiert | Download | Dauer |
+|---|---|---|---|
+| **1/6** | Docker + NVIDIA Container Toolkit installieren | ~350 MB | 2–3 Min |
+| **2/6** | Ollama + Qwen 2.5 14B + Embedding-Modell laden | ~13 GB | 5–15 Min |
+| **3/6** | 6 deutsche Piper-TTS-Stimmen laden | ~500 MB | 1–2 Min |
+| **4/6** | Open WebUI + TTS-Server Container starten | ~18 GB | 5–10 Min |
+| **5/6** | Branding-Patch (Logo, deutsches UI) anwenden | – | 30 Sek |
+| **6/6** | Desktop-Launcher mit MAIK AI Logo anlegen | – | 30 Sek |
+
+**Gesamt:** ~32 GB Download, **20–30 Minuten** je nach Internetgeschwindigkeit.
+
+Während der Installation wirst du **2× nach deinem sudo-Passwort gefragt** (für apt + docker).
+
+---
+
+### Schritt 4: Erster Start
+
+Nach der erfolgreichen Installation siehst du:
+
+```
+================================================
+  Installation erfolgreich!
+================================================
+
+MAIK AI ist bereit. Drei Wege zum Starten:
+
+1. Aktivitäten-Übersicht öffnen -> "MAIK AI" suchen -> klicken
+2. Terminal:  maik-ai
+3. Browser:   http://localhost:3000
+```
+
+**Beim allerersten Aufruf:**
+
+1. **Konto anlegen** — Name + Passwort (bleibt 100 % lokal auf deinem PC, kein Internet!)
+2. Oben links Modell **`qwen2.5:14b`** auswählen
+3. Auf **"Als Standard festlegen"** klicken (damit's immer ausgewählt ist)
+4. **Loslegen** — tippen oder Mikro-Symbol für Sprache
+
+---
+
+### Probleme bei der Installation?
+
+#### "nvidia-smi: command not found"
+Du hast keinen NVIDIA-Treiber installiert. Auf Pop!_OS / Ubuntu:
+```bash
+sudo apt install -y nvidia-driver-580
+sudo reboot
+```
+
+#### "permission denied while trying to connect to the Docker socket"
+Nach Docker-Installation musst du dich **einmal ab- und wieder anmelden**, damit die docker-Gruppe greift. Oder einfach `sudo` vor den Befehl setzen.
+
+#### "Failed to pull image"
+Internetverbindung prüfen. Bei Bedarf Installer einfach erneut starten — er macht da weiter wo er aufgehört hat.
+
+#### Installer bricht bei Ollama-Download ab
+Bei langsamem Internet kann der Download des 9-GB-Modells fehlschlagen. Manuell nachholen:
+```bash
+ollama pull qwen2.5:14b
+./install.sh   # nochmal komplett ausführen
+```
+
+#### MAIK AI öffnet sich nicht
+Container-Status prüfen:
+```bash
+docker ps
+# Sollte zeigen: open-webui (running) + openedai-speech (running)
+```
+
+Wenn beide laufen aber das Fenster nicht aufgeht:
+```bash
+maik-ai   # Im Terminal ausführen, dann siehst du Fehlermeldungen
+```
+
+---
+
+### Installation überprüfen
+
+Nach erfolgreichem Setup sollten diese Befehle alle "OK" liefern:
+
+```bash
+# Ollama läuft?
+curl -s http://localhost:11434/api/tags | head -c 100
+
+# Open WebUI läuft?
+curl -s http://localhost:3000/health
+
+# TTS läuft?
+curl -s http://localhost:8000/v1/models | head -c 100
+
+# Container-Status
+docker ps --filter name=open-webui --filter name=openedai-speech
+```
 
 ---
 
